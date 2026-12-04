@@ -141,7 +141,7 @@ dx bash -c 'cd <aim> && git checkout HEAD -- include/<changed>.h && make clean &
 | **IMS 없이 Jira만** | `OFV7-<번호>:<type> 설명` — 콜론은 **번호와 type 사이** | `OFV7-7297:<refactor> aimdcms usermain 메시지 처리 본문 추출` |
 | 둘 다 미연결 | `<type>: 설명` — 콜론은 **type 뒤** | `<chore>: 커버리지 리포트 생성 엔진 소스 제외` |
 
-- `<type>` 의 꺾쇠 `< >` 는 리터럴이다. type 명은 영어(`feat`/`fix`/`test`/`docs`/`refactor`/`style`/`chore`), 설명은 한글.
+- `<type>` 의 꺾쇠 `< >` 는 리터럴이다. type 명은 영어(`feat`/`fix`/`test`/`docs`/`refactor`/`style`/`chore`/`build`/`ci`), 설명은 한글.
 - **콜론 없는 `<type> 설명` 은 형식 위반**이다 (실제 MR !647 에서 리뷰어가 지적).
 - docs-only governance MR 도 동일 — 면제 아님.
 

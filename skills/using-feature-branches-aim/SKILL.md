@@ -45,20 +45,19 @@ If `rb_73`, continue to Step 1.
 
 ### Step 1: Choose Workspace — Worktree (recommended) or Branch only
 
-**Naming convention (both options):** `<keyword>_<IMS>_<Jira>`
+**Naming convention (both options):** `<keyword>_<Jira>`
 
 ```
 # Examples:
-msgrcv_335342_6293
-acsapi_351005_6293
-smqn_recovery_335342
+msgrcv_6293
+acsapi_6293
 ```
 
 Components:
 - `keyword`: Short description of the work (module name or feature)
-- `IMS`: IMS issue number (if applicable)
 - `Jira`: Jira ticket number (if applicable)
-- Omit IMS/Jira if not applicable, but include at least keyword
+- Omit Jira if not applicable, but include at least keyword
+- Do not put the IMS number in the branch name. The `IMS#<번호>:` prefix in commit titles stays as is
 
 #### Option A: Worktree (recommended)
 
@@ -153,7 +152,7 @@ IMS#XXXXXX:<type> summary
 - type: `<>` 괄호로 감싸며(리터럴), **콜론 위치는 IMS/Jira 번호 유무로 갈린다**
   - 번호 있음(`.gitmessage` 포맷): `IMS#XXXXXX:<type> 설명` — 콜론은 **번호와 type 사이**, type 뒤에는 없음
   - 번호 없음(AGENTS.md commit 규칙): `<type>: 설명` — 콜론은 **type 뒤**
-- 영문 type: `feat`, `fix`, `test`, `docs`, `refactor`, `style`, `chore`
+- 영문 type: `feat`, `fix`, `test`, `docs`, `refactor`, `style`, `chore`, `build`, `ci`
 - 설명은 한글
 - Jira 티켓: `#OFV7-XXXX` (브랜치명의 Jira 번호 참조)
 
@@ -192,8 +191,8 @@ Token: see `../agent/info/access.md`
 | 병렬 작업 / 원본 격리 필요 | `./script/worktree_add.sh <wt> <branch> rb_73` |
 | 단일 작업, 경량 | `dx git checkout -b <branch>` |
 | Already on feature branch (or in worktree) | Proceed with work |
-| Need branch name, have IMS/Jira | `<keyword>_<IMS>_<Jira>` |
-| Need branch name, no ticket | `<keyword>_<brief_desc>` |
+| Need branch name, have Jira | `<keyword>_<Jira>` |
+| Need branch name, no Jira | `<keyword>_<brief_desc>` |
 | Ready to push | `dx git push -u origin <branch>` |
 | Need MR | See finishing-a-development-branch-aim |
 
@@ -207,7 +206,7 @@ Token: see `../agent/info/access.md`
 ### Vague branch names
 
 - **Problem:** `fix_bug` tells nothing about the work
-- **Fix:** Include module name and ticket numbers: `msgrcv_335342_6293`
+- **Fix:** Include module name and Jira number: `msgrcv_6293`
 
 ### Using `git add .`
 
