@@ -19,7 +19,11 @@ description: "AIM 코드 리뷰 정보 수집 에이전트. IMS 이슈, Jira 티
 
 ### 1. IMS 이슈 조회 (Chrome 브라우저 자동화)
 
-IMS 번호는 topic에서 추출한다: `<keyword>_<IMS번호>_<Jira번호>` → 두 번째 숫자 그룹.
+IMS 번호는 `00_input.md`에 있으면 그 값을 쓴다. 없으면 다음 순서로 찾는다:
+1. topic의 **6자리 숫자** (옛 이름 `<keyword>_<IMS번호>_<Jira번호>`, 예: `acsapi_aix_351005_6293` → `351005`)
+2. MR 제목이나 커밋 제목의 `IMS#<번호>:` (새 이름 `<keyword>_<Jira번호>`에는 IMS 번호가 없다, 예: `msgrcv_6293`)
+
+둘 다 없으면 IMS 조회를 건너뛰고 산출물에 "IMS 번호 없음"을 적는다. 6자리가 아닌 숫자(Jira 번호 등)와 MR 본문에 언급된 `IMS#<번호>`는 IMS 번호로 쓰지 않는다.
 
 - URL: `https://ims.tmaxsoft.com/tody/ims/issue/issueView.do?issueId={IMS번호}`
 - 수집 항목: issueId, 요약, 상세 설명, 재현 절차, 원인 분석

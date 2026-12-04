@@ -33,15 +33,20 @@ base role name과 prompt 파일 매핑. **스폰 시 이름을 주지 않는다*
 ## 입력 파싱
 
 사용자 입력에서 아래 정보를 추출한다:
-- **topic** (필수): 예 `acsapi_aix_351005_6293`
+- **topic** (필수): 예 `msgrcv_6293` (옛 이름: `acsapi_aix_351005_6293`)
 - **Jira key** (필수): 예 `OFV7-6293`
 - **MR 번호** (필수): 예 `!577`
-- **IMS 번호** (선택): topic에서 자동 추출 가능 (예: `351005`)
+- **IMS 번호** (선택): 아래 "IMS 번호 찾기"로 자동 추출 (예: `351005`)
 - **branch명** (선택): 사용자가 지정하면 사용, 미지정 시 MR API `source_branch`에서 자동 추출
 - **`--auto`** (선택): 중간 확인 없이 완전 자동 실행
 - **추가 컨텍스트** (선택)
 
-topic에서 IMS 번호를 자동 추출: `<keyword>_<IMS번호>_<Jira번호>` 패턴에서 두 번째 숫자 그룹.
+**IMS 번호 찾기** (위에서부터 먼저 나온 값을 쓴다):
+1. topic에 **6자리 숫자**가 있으면 그 숫자다 (옛 이름 `<keyword>_<IMS번호>_<Jira번호>`). 예: `acsapi_aix_351005_6293` → `351005`
+2. 없으면(새 이름 `<keyword>_<Jira번호>`, 예: `msgrcv_6293`) MR 제목이나 커밋 제목의 `IMS#<번호>:`에서 찾는다.
+3. 거기에도 없으면 IMS 번호가 없는 작업이다. IMS 조회를 건너뛴다.
+
+6자리가 아닌 숫자(Jira 번호 등)는 IMS 번호로 쓰지 않는다. MR 본문에 나오는 `IMS#<번호>`는 다른 이슈를 언급한 것일 수 있으므로 쓰지 않는다.
 
 ## 에이전트 식별 규칙 (agentId 기반, 필수)
 
@@ -91,7 +96,7 @@ topic에서 IMS 번호를 자동 추출: `<keyword>_<IMS번호>_<Jira번호>` �
    - **branch**: MR `source_branch`
    - **topic**: MR `source_branch` (branch명을 topic으로 사용)
    - **Jira key**: MR description에서 `OFV7-XXXX` 패턴 추출
-   - **IMS 번호**: MR description 또는 커밋 메시지에서 `IMS#XXXXXX` 패턴 추출
+   - **IMS 번호**: 위 "IMS 번호 찾기" 순서를 따른다
 3. 자동 추출 실패 시 사용자에게 텍스트로 요청
 
 MR 번호조차 없으면 사용자에게 "MR 번호를 알려주세요"라고 요청한다.
@@ -133,7 +138,7 @@ dx bash -c "cd /root/ofsrc/aim && [ \"\$(git branch --show-current)\" = \"<대�
 ```
 
 worktree 사용 시:
-- 명명: `review_<MR번호>` (work용 `<keyword>_<IMS>_<Jira>`와 구분, 충돌 회피)
+- 명명: `review_<MR번호>` (work용 `<keyword>_<Jira>`와 구분, 충돌 회피)
 - **fetch 선행 (필수)**: 타인 MR의 리뷰 대상 branch는 거의 항상 원격(origin) 전용이라 로컬 ref가 없다. worktree_add.sh는 base를 로컬 ref로 요구하므로, fetch 없이 실행하면 `fatal: not a valid object name: '<대상_branch>'`로 실패한다. 생성 전에 대상 branch를 로컬로 fetch한다:
 ```bash
 # 1. 리뷰 대상 branch를 로컬로 fetch (원격 전용 대비)
